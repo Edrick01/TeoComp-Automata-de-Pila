@@ -28,6 +28,7 @@ public class PanelPila extends JPanel {
 		//enPila.add('a');
 	    super.paintComponent(g);
 	    Graphics2D g2d = (Graphics2D) g;
+	    g2d.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
 	    double FondoY = getHeight()/2 + getHeight()/2 - margen;
 	    double centroIzquierdaX = getWidth() - getWidth();
 	    double centroX=getWidth()/2;
@@ -35,7 +36,6 @@ public class PanelPila extends JPanel {
 	    double margenLateral = Math.min(7*margen, getWidth()*0.25);
 	    double puntoXDerecha=getWidth()-margenLateral;
 	    double puntoXIzquierda=centroIzquierdaX + margenLateral;
-	    g2d.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
 	    g2d.setStroke(new BasicStroke(4));
 	    Font font2 =new Font("SansSerif",Font.PLAIN, 50);
 	    g2d.setFont(font2);
@@ -46,6 +46,10 @@ public class PanelPila extends JPanel {
 
 	    int tamanoFont=100;
 	    double altura=0;
+	    double alturaPila=getHeight()- 3*margen/(1/1.9);
+	    g2d.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_OFF);
+	    
+	    if (elementosTotales<=5) elementosTotales=5;
 	    if (elementosTotales>0) {
 	    	tamanoFont=Math.min(60, Math.max(14, 300/elementosTotales));
 	    	altura=(getHeight()/elementosTotales - 3*margen/(elementosTotales/1.9));
@@ -56,33 +60,34 @@ public class PanelPila extends JPanel {
 	    Font font =new Font("SansSerif",Font.PLAIN, tamanoFont);
 	    g2d.setFont(font);
 	    FontMetrics fm = g2d.getFontMetrics(font);
+	    //set ancho de acuerdo a la letra
 	    int ancho=0;
 	    if (!enPila.isEmpty()) ancho = fm.stringWidth(String.valueOf(enPila.get(enPila.size()-1)));
 	    int altoTexto = fm.getHeight();
 	    
-	   
-	    for (int i=1; i<=elementosTotales; i++) {
+	    //dibuja la estructura de la pila
+	    g2d.setStroke(new BasicStroke(4));
+	    g2d.draw(new Line2D.Double(puntoXIzquierda, FondoY ,puntoXIzquierda,FondoY-alturaPila));
+	    g2d.draw(new Line2D.Double(puntoXDerecha ,FondoY ,puntoXDerecha,FondoY-alturaPila));
+	    g2d.draw(new Line2D.Double(puntoXIzquierda,FondoY, puntoXDerecha,FondoY));
+	    g2d.draw(new Line2D.Double(puntoXIzquierda,FondoY-alturaPila, puntoXIzquierda-margenLateral/2,FondoY-alturaPila));
+	    g2d.draw(new Line2D.Double(puntoXDerecha,FondoY-alturaPila, puntoXDerecha+margenLateral/2,FondoY-alturaPila));
+	    
+	    //dibuja las letras
+	    g2d.setStroke(new BasicStroke(2));
+	    for (int i=1; i<=numeroElementos; i++) {	
 	    	 //parte Baja
 		    g2d.draw(new Line2D.Double(puntoXIzquierda,FondoY-((i-1)*altura), puntoXDerecha,FondoY-((i-1)*altura)));
-		    if (i==elementosTotales)
+		    if (i==numeroElementos)
 		    //parte Alta
 		    g2d.draw(new Line2D.Double(puntoXIzquierda,FondoY-((i)*altura), puntoXDerecha, FondoY-((i)*altura)));
-		    else {
-		    	  g2d.setStroke(new BasicStroke(1));
-				  g2d.draw(new Line2D.Double(puntoXIzquierda,FondoY-((i)*altura), puntoXDerecha, FondoY-((i)*altura)));
-		    	  g2d.setStroke(new BasicStroke(4));
-		    }
-		    //laterales
-		    g2d.draw(new Line2D.Double(puntoXIzquierda, FondoY-((i-1)*altura) ,puntoXIzquierda,FondoY-((i)*altura)));
-		    
-		    g2d.draw(new Line2D.Double(puntoXDerecha ,FondoY-((i-1)*altura) ,puntoXDerecha,FondoY-((i)*altura)));
-	    	
+
 	    }
-	    
+	    g2d.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
 	    for (int i=1; i<=numeroElementos;i++) {   
 		    g2d.drawString(String.valueOf(enPila.get(i-1)),(float)(centroX - ancho/2.0),(float)(((FondoY-((i)*altura))+(FondoY-((i-1)*altura)))/2+ altoTexto/4.0));
 	    }
-	     
+	    
 	  }
 	
 	public void setAnimacion() {

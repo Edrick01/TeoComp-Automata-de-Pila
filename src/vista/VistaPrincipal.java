@@ -15,6 +15,7 @@ import javax.swing.JScrollBar;
 import javax.swing.JTable;
 import javax.swing.JScrollPane;
 import javax.swing.table.DefaultTableModel;
+import javax.swing.table.JTableHeader;
 
 import panelPila.PanelPila;
 import panelautomata.PanelAutomata;
@@ -24,10 +25,14 @@ import javax.swing.SwingConstants;
 import org.eclipse.wb.swing.FocusTraversalOnArray;
 import java.awt.Component;
 import java.awt.Dimension;
+
+import javax.swing.BorderFactory;
 import javax.swing.GroupLayout;
 import javax.swing.GroupLayout.Alignment;
 import javax.swing.LayoutStyle.ComponentPlacement;
 import javax.swing.border.LineBorder;
+import java.awt.Font;
+import javax.swing.UIManager;
 
 public class VistaPrincipal extends JFrame {
 
@@ -40,8 +45,6 @@ public class VistaPrincipal extends JFrame {
 	private JButton btnLeerCadena;
 	private JPanel panelAutomata;
 	private JPanel panelPila;
-	private JLabel lblEstadoActual;
-	private JLabel lblCadenaRestante;
 	private JTable tablaPasos;
 	private DefaultTableModel modeloTabla;
 	/**
@@ -66,59 +69,47 @@ public class VistaPrincipal extends JFrame {
 	public VistaPrincipal() {
 		setTitle("Automata de Pila");
 		setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
-		setBounds(100, 100, 1150, 589);
+		setBounds(100, 100, 1266, 603);
 		contentPane = new JPanel();
 		contentPane.setBorder(new EmptyBorder(5, 5, 5, 5));
 		setContentPane(contentPane);
 		contentPane.setLayout(new BorderLayout(0, 0));
 		
 		JPanel panel = new JPanel();
-		panel.setBackground(new Color(128, 128, 128));
+		panel.setBackground(UIManager.getColor("Button.background"));
 		contentPane.add(panel, BorderLayout.NORTH);
 		panel.setLayout(new GridLayout(2, 1, 0, 0));
 		
 		JLabel titulo = new JLabel("Automata de Pila");
+		titulo.setBackground(new Color(255, 255, 255));
+		titulo.setFont(new Font("Yu Gothic Medium", Font.PLAIN, 30));
 		titulo.setHorizontalAlignment(SwingConstants.CENTER);
 		panel.add(titulo);
 		
 		JPanel panel_2 = new JPanel();
 		panel.add(panel_2);
-		panel_2.setLayout(new FlowLayout(FlowLayout.CENTER, 5, 5));
+		panel_2.setLayout(null);
 		
-		JLabel cadena = new JLabel("Cadena");
+		JLabel cadena = new JLabel("Ingresa tu cadena");
+		cadena.setBounds(460, 8, 125, 24);
+		cadena.setAlignmentY(0.0f);
+		cadena.setHorizontalTextPosition(SwingConstants.CENTER);
+		cadena.setHorizontalAlignment(SwingConstants.CENTER);
+		cadena.setFont(new Font("Yu Gothic Medium", Font.PLAIN, 14));
 		panel_2.add(cadena);
 		
 		cadenaText = new JTextField();
+		cadenaText.setBounds(588, 7, 86, 20);
 		panel_2.add(cadenaText);
 		cadenaText.setColumns(10);
 		
 		btnLeerCadena = new JButton("Leer Cadena");
+		btnLeerCadena.setBounds(679, 5, 93, 23);
 		panel_2.add(btnLeerCadena);
 		
 		JPanel panelCuadroDinamico = new JPanel();
 		contentPane.add(panelCuadroDinamico, BorderLayout.CENTER);
 		panelCuadroDinamico.setLayout(new BorderLayout(10, 0));
-		JPanel panelCadenasEstados = new JPanel();
-		panelCadenasEstados.setBorder(new EmptyBorder(10, 0, 10, 0));
-		panelCuadroDinamico.add(panelCadenasEstados, BorderLayout.NORTH);
-		
-		JLabel lblPorleer = new JLabel("Por Leer");
-		lblPorleer.setHorizontalAlignment(SwingConstants.CENTER);
-		
-		lblCadenaRestante = new JLabel("Esperando Cadena...");
-		lblCadenaRestante.setHorizontalAlignment(SwingConstants.CENTER);
-		
-		JLabel lblEstado = new JLabel("Estado");
-		lblEstado.setHorizontalAlignment(SwingConstants.CENTER);
-		panelCadenasEstados.setLayout(new GridLayout(2, 2, 10, 10));
-		panelCadenasEstados.add(lblPorleer);
-		panelCadenasEstados.add(lblCadenaRestante);
-		panelCadenasEstados.add(lblEstado);
-		
-		lblEstadoActual = new JLabel("N/A");
-		lblEstadoActual.setHorizontalAlignment(SwingConstants.CENTER);
-		panelCadenasEstados.add(lblEstadoActual);
-		panelCadenasEstados.setFocusTraversalPolicy(new FocusTraversalOnArray(new Component[]{lblPorleer, lblCadenaRestante, lblEstado, lblEstadoActual}));
 		
 		//tabla dinamica para mostrar estado, por leer y pila
 		modeloTabla = new DefaultTableModel(new Object[]{"Estado", "Por leer", "Pila"}, 0) {
@@ -128,21 +119,38 @@ public class VistaPrincipal extends JFrame {
 				return false;
 			}
 		};
-		tablaPasos = new JTable(modeloTabla);
-		tablaPasos.getTableHeader().setReorderingAllowed(false);
-		JScrollPane scrollTabla = new JScrollPane(tablaPasos);
-		scrollTabla.setPreferredSize(new Dimension(250, 0));
-		panelCuadroDinamico.add(scrollTabla, BorderLayout.WEST);
 		
 		JPanel panelPilaAutomata = new JPanel();
 		panelPila = new PanelPila();
-		panelPila.setBorder(new LineBorder(new Color(0, 0, 0), 2));
+		panelPila.setBorder(null);
 		panelPilaAutomata.add(panelPila);
 		panelCuadroDinamico.add(panelPilaAutomata, BorderLayout.CENTER);
-		panelPilaAutomata.setLayout(new GridLayout(0, 2, 10, 10));
+		panelPilaAutomata.setLayout(new GridLayout(0, 3, 10, 10));
 		
 		panelAutomata = new PanelAutomata();
 		panelPilaAutomata.add(panelAutomata);
+		tablaPasos = new JTable(modeloTabla);
+		//tablaPasos.setBorder(null);
+		tablaPasos.setFocusTraversalKeysEnabled(false);
+		tablaPasos.setFocusable(false);
+		tablaPasos.setSelectionBackground(new Color(255, 255, 255));
+		tablaPasos.setRowSelectionAllowed(false);
+		tablaPasos.getTableHeader().setReorderingAllowed(false);
+		Color colorBorde = new Color(160, 160, 160);
+		tablaPasos.setBorder(BorderFactory.createMatteBorder(0, 1, 1, 1, colorBorde));
+		tablaPasos.setGridColor(colorBorde);
+		//tablaPasos.setShowGrid(true);
+		JTableHeader header = tablaPasos.getTableHeader();
+		header.setBorder(BorderFactory.createLineBorder(colorBorde, 1));
+		//tablaPasos.setBorder(BorderFactory.createEmptyBorder());
+		
+		JScrollPane scrollTabla = new JScrollPane(tablaPasos);
+		scrollTabla.setBorder(BorderFactory.createEmptyBorder());
+		//scrollTabla.setViewportBorder(BorderFactory.createEmptyBorder());
+		scrollTabla.getViewport().setBackground(panelPilaAutomata.getBackground());
+
+		panelPilaAutomata.add(scrollTabla);
+		scrollTabla.setPreferredSize(new Dimension(250, 0));
 		
 	
 		panelPilaAutomata.setFocusTraversalPolicy(new FocusTraversalOnArray(new Component[]{panelPila, panelAutomata}));
@@ -197,13 +205,7 @@ public class VistaPrincipal extends JFrame {
 
 	
 	
-	public JLabel getLblEstadoActual() {
-		return lblEstadoActual;
-	}
 
-	public JLabel getLblCadenaRestante() {
-		return lblCadenaRestante;
-	}
 	// cambiar por area de texto
 	public void setEstadoCadena(int estado) {
 		if(estado==1) {

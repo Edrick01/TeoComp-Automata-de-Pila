@@ -51,14 +51,14 @@ public class ControlVista implements ActionListener{
 				vista.limpiarTabla();
 				vista.setEstadoCadena(5);
 				vista.getBtnSiguiente().setEnabled(false);
-				vista.getLblEstadoActual().setText("N/A");
-				vista.getLblCadenaRestante().setForeground(new Color (0, 0, 0));
-				vista.getLblCadenaRestante().setText("Esperando Cadena...");
+				//vista.getLblEstadoActual().setText("N/A");
+				//vista.getLblCadenaRestante().setForeground(new Color (0, 0, 0));
+				//vista.getLblCadenaRestante().setText("Esperando Cadena...");
 
 				
 			}
 			else {
-				vista.getLblCadenaRestante().setForeground(new Color (0, 0, 0));
+				//vista.getLblCadenaRestante().setForeground(new Color (0, 0, 0));
 				panelAnimacion.detenerAnimaciones();
 				panelAnimacion.setEnError(false);
 				vista.setEstadoCadena(3);
@@ -78,8 +78,8 @@ public class ControlVista implements ActionListener{
 				this.vista.getBtnSiguiente().setEnabled(true);
 				//mostrar epsilon si la cadena esta vacia
 				String textoInicial = algoritmo.getPorLeer().isEmpty() ? "\u03b5" : algoritmo.getPorLeer();
-				this.vista.getLblCadenaRestante().setText(textoInicial);
-				this.vista.getLblEstadoActual().setText("s");
+				//this.vista.getLblCadenaRestante().setText(textoInicial);
+				//this.vista.getLblEstadoActual().setText("s");
 				vista.agregarElementoTabla("s", textoInicial, "\u03b5");
 				
 
@@ -100,9 +100,9 @@ public class ControlVista implements ActionListener{
 	
 			ArrayList<Character> banderas = algoritmo.siguientePaso();
 			String porLeer = algoritmo.getPorLeer().isEmpty() ? "\u03b5" : algoritmo.getPorLeer();
-			vista.getLblCadenaRestante().setText(porLeer);
+			//vista.getLblCadenaRestante().setText(porLeer);
 			panelAnimacion.setEstados(banderas.get(0), banderas.get(2));
-			vista.getLblEstadoActual().setText(String.valueOf(banderas.get(0)));
+			//vista.getLblEstadoActual().setText(String.valueOf(banderas.get(0)));
 			if(banderas.get(1).equals('s')) {
 				paneldePila.eliminarElemento();
 			}else if (!banderas.get(2).equals('v')){
@@ -121,9 +121,9 @@ public class ControlVista implements ActionListener{
 			panelAnimacion.repaint();
 			vista.setEstadoCadena(2);
 			this.vista.getBtnSiguiente().setEnabled(false);
-			if (!algoritmo.getPorLeer().isEmpty()) {
-				this.vista.getLblCadenaRestante().setForeground(new Color (200,0,0));
-			}
+			//if (!algoritmo.getPorLeer().isEmpty()) {
+				//this.vista.getLblCadenaRestante().setForeground(new Color (200,0,0));
+			//}
 		}
 	
 	}
@@ -132,11 +132,11 @@ public class ControlVista implements ActionListener{
 		if (algoritmo.isAceptado()) {
 			vista.setEstadoCadena(1);
 			this.vista.getBtnSiguiente().setEnabled(false);
-			if (algoritmo.getPorLeer().isEmpty()) {
-				vista.getLblCadenaRestante().setForeground(new Color (0, 140, 50));
-				vista.getLblCadenaRestante().setText("Cadena leida exitosamente");
+			//if (algoritmo.getPorLeer().isEmpty()) {
+			//	vista.getLblCadenaRestante().setForeground(new Color (0, 140, 50));
+			//	vista.getLblCadenaRestante().setText("Cadena leida exitosamente");
 				
-			}
+			//}
 		}
 	}
 
